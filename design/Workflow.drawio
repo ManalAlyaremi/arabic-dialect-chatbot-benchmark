@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="FDH5TBETwQYnkWlM6BX1">
+    <mxGraphModel dx="933" dy="543" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n    subgraph row1[\&quot; \&quot;]\n        direction LR\n        A[\&quot;&lt;b&gt;1. Prepare&lt;/b&gt;&lt;br/&gt;validate 4-variety&lt;br/&gt;question sets\&quot;] --&gt; B[\&quot;&lt;b&gt;2. Ground&lt;/b&gt;&lt;br/&gt;add the company&lt;br/&gt;policy sheet\&quot;] --&gt; C[\&quot;&lt;b&gt;3. Collect&lt;/b&gt;&lt;br/&gt;3 chatbots answer&lt;br/&gt;in single turns\&quot;]\n    end\n \n    subgraph row2[\&quot; \&quot;]\n        direction LR\n        D[\&quot;&lt;b&gt;4. Judge&lt;/b&gt;&lt;br/&gt;2 judges score&lt;br/&gt;5 criteria (0-4)\&quot;] --&gt; E[\&quot;&lt;b&gt;5. Report&lt;/b&gt;&lt;br/&gt;scores and gap&lt;br/&gt;to MSA\&quot;] --&gt; F[\&quot;&lt;b&gt;6. Verify&lt;/b&gt;&lt;br/&gt;blinded human&lt;br/&gt;sample and kappa\&quot;]\n    end\n \n    C --&gt; D\n \n    classDef blue fill:#DCE9F5,stroke:#1F5F99,stroke-width:2px,color:#000\n    classDef purple fill:#E8E0F2,stroke:#6A4C93,stroke-width:2px,color:#000\n    class A,B,C,D blue\n    class E,F purple\n \n    style row1 fill:none,stroke:none\n    style row2 fill:none,stroke:none\n    linkStyle default stroke:#1F5BB5,stroke-width:2px\n &quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="wdJg_O0P-4Ec2k56tthd-4">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;strokeColor=#66B2FF;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-25" edge="1" parent="wdJg_O0P-4Ec2k56tthd-4" source="wdJg_O0P-4Ec2k56tthd-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;strokeColor=#007FFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="140.3373493975904" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-19" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#1F5F99;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=default;fillColor=#DCE9F5;rounded=1;roundedPerimeter=1;" value="&lt;font style=&quot;&quot; face=&quot;Times New Roman&quot;&gt;&lt;br&gt;&lt;font style=&quot;font-size: 19px;&quot;&gt;&lt;b style=&quot;forced-color-adjust: none; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;1. Prepare&lt;/b&gt;&lt;br style=&quot;forced-color-adjust: none; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;validate 4-variety&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;question sets&lt;/span&gt;&lt;/font&gt;&lt;/font&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-20" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#1F5F99;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=default;fillColor=#DCE9F5;rounded=1;roundedPerimeter=1;" value="&lt;div&gt;&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 19px;&quot;&gt;&lt;b style=&quot;&quot;&gt;2. Ground&lt;/b&gt;&lt;br&gt;add the company&lt;br&gt;policy sheet&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="290" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-22" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#1F5F99;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=default;fillColor=#DCE9F5;rounded=1;roundedPerimeter=1;" value="&lt;div&gt;&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 19px;&quot;&gt;&lt;b style=&quot;&quot;&gt;4. Judge&lt;/b&gt;&lt;br&gt;2 judges score&lt;br&gt;5 criteria (0-4)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="40" y="261" as="geometry" />
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-23" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#9673a6;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fillColor=#e1d5e7;rounded=1;roundedPerimeter=1;" value="&lt;div&gt;&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 19px;&quot;&gt;&lt;b style=&quot;&quot;&gt;5. Report&lt;/b&gt;&lt;br&gt;scores and gap&lt;br&gt;to MSA&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="295" y="259" as="geometry" />
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-26" edge="1" parent="wdJg_O0P-4Ec2k56tthd-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;strokeColor=#007FFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="137.82999999999998" as="sourcePoint" />
+            <mxPoint x="540" y="138.16734939759039" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-28" edge="1" parent="wdJg_O0P-4Ec2k56tthd-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;strokeColor=#007FFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="199" y="321" as="sourcePoint" />
+            <mxPoint x="299" y="321" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-30" edge="1" parent="wdJg_O0P-4Ec2k56tthd-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;strokeColor=#007FFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="318.83" as="sourcePoint" />
+            <mxPoint x="545" y="319.1673493975904" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-31" edge="1" parent="wdJg_O0P-4Ec2k56tthd-4" source="wdJg_O0P-4Ec2k56tthd-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;strokeColor=#007FFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="wdJg_O0P-4Ec2k56tthd-22" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.0195" as="geometry">
+            <mxPoint x="642.0712473572936" y="232" as="sourcePoint" />
+            <mxPoint x="107.9" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-21" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#1F5F99;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=default;fillColor=#DCE9F5;rounded=1;roundedPerimeter=1;" value="&lt;div&gt;&lt;font style=&quot;font-size: 19px;&quot; face=&quot;Times New Roman&quot;&gt;&lt;b style=&quot;&quot;&gt;3. Collect&lt;/b&gt;&lt;br&gt;3 chatbots answer&lt;br&gt;in single turns&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="540" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="wdJg_O0P-4Ec2k56tthd-24" parent="wdJg_O0P-4Ec2k56tthd-4" style="whiteSpace=wrap;html=1;shadow=1;strokeColor=#9673a6;strokeWidth=1;align=center;verticalAlign=middle;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowColor=#000000;shadowOpacity=6;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fillColor=#e1d5e7;rounded=1;roundedPerimeter=1;" value="&lt;div&gt;&lt;font face=&quot;Times New Roman&quot; style=&quot;font-size: 19px;&quot;&gt;&lt;b style=&quot;&quot;&gt;6. Verify&lt;/b&gt;&lt;br&gt;blinded human&lt;br&gt;sample and kappa&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="548" y="259" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
