@@ -1,0 +1,4 @@
+pandas
+plotly
+nbformat      # This is needed by plotly to draw inside a notebook.
+notebook

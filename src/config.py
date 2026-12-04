@@ -1,4 +1,4 @@
-"""Settings: folders, models and the scoring rubric. To change the models, edit CHATBOTS and JUDGES."""
+
 import os
 from dataclasses import dataclass
 from pathlib import Path
