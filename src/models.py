@@ -26,7 +26,7 @@ class Answer:
     seconds: float = 0.0    # how long the reply took
 
 
-    @dataclass(frozen=True)
+@dataclass(frozen=True)
 class Verdict:
     """One judge's scores for one answer."""
     intent: int            # did the chatbot understand what the customer wants? (0-4)
