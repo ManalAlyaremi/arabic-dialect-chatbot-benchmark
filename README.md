@@ -79,5 +79,5 @@ arabic_dialect_chatbot_benchmark/
 └── .gitignore
 ```
 
-`data/bench.db` (the results database) and `.env` (your keys) are created on the computer and are never committed.
+`data/bench.db` (the results database) and `.env` (the keys) are created on the computer and are never committed.
 
