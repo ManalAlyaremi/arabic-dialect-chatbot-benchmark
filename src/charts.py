@@ -54,4 +54,42 @@ class Charts:
         fig.add_hline(y=0, line_width=1)                                         # the zero line
         self._finish(fig)
 
+    def criteria(self):
+
+        """Which criteria are strong or weak? Mean score per criterion (0-4)."""
         
+        if not self._has_scores():
+            return
+        means = self.results.scores().groupby("chatbot")[config.CRITERIA].mean().round(2)   # one row per chatbot
+        fig = px.bar(means.T.rename_axis(index="criterion"), barmode="group", title="Mean score per criterion",
+                     labels={"value": "score (0-4)"}, color_discrete_sequence=COLORS)
+        fig.update_yaxes(range=[0, 4])                       # the full 0-4 scale
+        self._finish(fig)
+
+    def errors(self):
+        """What went wrong? Error categories the judges chose, per chatbot."""
+        if not self._has_scores():
+            return
+        scores = self.results.scores()
+        counts = pd.crosstab(scores["chatbot"], scores["category"])   # how many verdicts per chatbot and category
+        fig = px.bar(counts, title="Error categories chosen by the judges",     # bars are stacked
+                     labels={"value": "number of verdicts"}, color_discrete_map=CATEGORY_COLORS)
+        self._finish(fig)
+
+    def show_all(self):
+        self.by_variety()
+        self.gap_to_msa()
+        self.criteria()
+        self.errors()
+
+    def _has_scores(self):
+        if self.results.scores().empty:                      # nothing has been judged yet
+            print("No scores yet: run bench.judge() first.")
+            return False
+        return True
+
+    @staticmethod
+    def _finish(fig):
+        fig.update_layout(height=HEIGHT, template=TEMPLATE)   # the same size and theme for every chart
+        fig.update_xaxes(title_text="")                       # the labels already say what the x axis is
+        fig.show()
