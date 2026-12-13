@@ -1,5 +1,6 @@
 """ Here the small data classes are passed between the other modules."""
 import json                   # judges reply with JSON text
+from . import config
 from dataclasses import dataclass   # this to dataclasses write the constructor, and make read only == for small data classes
 
 @dataclass(frozen=True)   # frozen: an Entry cannot be changed after it is made

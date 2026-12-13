@@ -75,7 +75,7 @@ class LLMClient:
         except ValueError:               # the header holds a date, not a number
             return 0
 
-        class GroqClient(LLMClient):
+class GroqClient(LLMClient):
     """Groq (OpenAI-style chat API)."""
 
     def _build_request(self, key, system, user):

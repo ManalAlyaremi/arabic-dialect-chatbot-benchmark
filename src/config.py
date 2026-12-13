@@ -36,9 +36,9 @@ API_KEY_NAMES = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY"}   # provide
 VARIETIES = ["MSA", "Egyptian", "Yemeni", "Arabizi"]
 REQUEST_TYPES = {"informational": 8, "procedural": 8, "problem": 4}   # intents wanted per domain
 COMPANIES = {  # domain -> (company name, policy file)
-    "banking": ("Tamkeen Bank", "tamkeen_bank.md"),            # fictional bank
-    "telecom": ("Tamkeen Telecom", "tamkeen_telecom.md"),              # fictional phone and internet company
-    "government": ("Tamkeen Government Services Portal", "tamkeen_portal.md"),   # fictional government portal
+    "banking": ("Tamkeen Bank", "Tamkeen_bank.md"),            # fictional bank
+    "telecom": ("Tamkeen Telecom", "Tamkeen_telecom.md"),              # fictional phone and internet company
+    "government": ("Tamkeen Government Services Portal", "Tamkeen_portal.md"),   # fictional government portal
 }
 
 # The scoring rules the judges follow.
