@@ -74,4 +74,40 @@ class LLMClient:
             return float(error.headers.get("Retry-After") or 0)
         except ValueError:               # the header holds a date, not a number
             return 0
-        
+
+        class GroqClient(LLMClient):
+    """Groq (OpenAI-style chat API)."""
+
+    def _build_request(self, key, system, user):
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        headers = {"Authorization": f"Bearer {key}"}       # the key goes in the Authorization header
+        body = {"model": self.model.model_id, "max_completion_tokens": MAX_TOKENS,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        return url, headers, body
+
+    def _read_text(self, data):
+        return data["choices"][0]["message"]["content"]   # the text of the first reply
+
+
+class GeminiClient(LLMClient):
+    """Google Gemini."""
+
+    def _build_request(self, key, system, user):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model.model_id}:generateContent"
+        headers = {"x-goog-api-key": key}                  # Google expects the key in this header
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": user}]}],
+                "generationConfig": {"maxOutputTokens": MAX_TOKENS}}
+        return url, headers, body
+
+    def _read_text(self, data):
+        # a reply can come in several parts: join their text
+        return "".join(part.get("text", "") for part in data["candidates"][0]["content"]["parts"])
+
+
+CLIENT_CLASSES = {"groq": GroqClient, "gemini": GeminiClient}   # provider -> its client class
+
+
+def client_for(model: Model):
+    """The right client for a model."""
+    return CLIENT_CLASSES[model.provider](model)   # look up the class, then create a client for this model
