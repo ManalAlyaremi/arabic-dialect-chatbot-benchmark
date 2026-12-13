@@ -46,7 +46,7 @@ class Benchmark:
         self.prompts = PromptBuilder()
         self._clients = {}                                  # model name -> its client, made when first needed
 
-    # ------------------------------------------------------------ what will run
+    # ------------------------------------------- what will run
     def entries(self):
         """The questions of this run (all of them, or the sample)."""
         return pick_sample(self.db.entries(), self.sample)
@@ -64,7 +64,7 @@ class Benchmark:
         print(f"answers: {len(answers)} needed, {saved_answers} already saved")
         print(f"scores : {len(verdicts)} needed, {saved_verdicts} already saved")
 
-         # ------------------------------------------------------------ step 1: chatbots answer
+         # ------------------------------------------------------------ chatbots answer
     def collect(self):
         """Every chatbot answers every question of this run."""
         for entry in self.entries():
@@ -84,4 +84,26 @@ class Benchmark:
         except Exception as error:                          # nothing saved, so a re-run retries it
             print(f"FAIL  {label}: {str(error)[:120]}")
         time.sleep(self.pause)                              # a short pause before the next call
-        
+# --------------------------------------- judges score
+    def judge(self):
+        """Every judge scores every saved answer to the questions of this run."""
+        for entry in self.entries():
+            for answer in self.db.answers_for(entry.entry_id):        # only answers that were collected
+                message = self.prompts.judge_message(entry, answer.text)
+                for judge in self.judges:
+                    if not self.db.has_score(entry.entry_id, answer.chatbot, judge.name):   # skip saved scores
+                        self._judge_one(entry, answer, judge, message)
+
+    def _judge_one(self, entry: Entry, answer: Answer, judge, message):
+        label = f"{entry.entry_id} x {answer.chatbot} judged by {judge.name}"
+        for attempt in (1, 2):                              # one retry if the verdict is invalid
+            try:
+                reply = self._client(judge).ask(self.prompts.judge_system, message)
+                verdict = Verdict.parse(reply)              # ValueError if the reply is not a valid verdict
+                self.db.save_score(entry.entry_id, answer.chatbot, judge.name, verdict)
+                print(f"ok    {label}")
+                break                                       # saved: no second try needed
+            except Exception as error:
+                if attempt == 2:                            # report only after the second failure
+                    print(f"FAIL  {label}: {str(error)[:120]}")
+        time.sleep(self.pause)
