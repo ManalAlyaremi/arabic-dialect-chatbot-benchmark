@@ -48,3 +48,29 @@ If ANY criterion is <= 2, set "error_category" to one of: dialect_misunderstandi
 
 Return ONLY a JSON object:
 {{"intent": int, "accuracy": int, "completeness": int, "task": int, "language": int, "error_category": str, "rationale": str (at most 2 sentences)}}"""
+
+
+class PromptBuilder:
+    """Builds the prompt for a chatbot and the prompt for a judge, using the company policy sheets."""
+
+    judge_system = JUDGE_SYSTEM        # the same for every judge call
+
+    def __init__(self, policy_dir=None):
+        self.policy_dir = policy_dir or config.POLICY_DIR      # data/policies unless another folder is given
+
+    def _company_and_policy(self, entry: Entry):
+        company, filename = config.COMPANIES[entry.domain]   # the question's domain decides the company
+        policy = (self.policy_dir / filename).read_text(encoding="utf-8").strip()
+        return company, policy
+
+    def chatbot_system(self, entry: Entry):
+        """The instructions every chatbot gets for this question (company policy + rules)."""
+        company, policy = self._company_and_policy(entry)
+        return CHATBOT_TEMPLATE.format(company=company, policy=policy)
+
+    def judge_message(self, entry: Entry, answer_text):
+        """What a judge reads: policy, question, reference answer and the chatbot's reply (as data)."""
+        _, policy = self._company_and_policy(entry)          # _ : the company name is not needed here
+        safe_text = answer_text.replace("</response>", "<\\/response>")   # a reply cannot close the tag
+        return JUDGE_TEMPLATE.format(policy=policy, variety=entry.variety, question=entry.question,
+                                     reference=entry.reference_answer, response=safe_text)
