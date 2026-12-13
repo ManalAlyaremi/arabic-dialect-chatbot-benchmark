@@ -64,4 +64,24 @@ class Benchmark:
         print(f"answers: {len(answers)} needed, {saved_answers} already saved")
         print(f"scores : {len(verdicts)} needed, {saved_verdicts} already saved")
 
+         # ------------------------------------------------------------ step 1: chatbots answer
+    def collect(self):
+        """Every chatbot answers every question of this run."""
+        for entry in self.entries():
+            system = self.prompts.chatbot_system(entry)     # the same instructions for every chatbot
+            for chatbot in self.chatbots:
+                if not self.db.has_answer(entry.entry_id, chatbot.name):   # skip work that is saved
+                    self._collect_one(entry, chatbot, system)
+
+    def _collect_one(self, entry: Entry, chatbot, system):
+        label = f"{entry.entry_id} x {chatbot.name}"        # shown in the progress log
+        try:
+            started = time.time()
+            text = self._client(chatbot).ask(system, entry.question)   # one new, single-turn request
+            seconds = round(time.time() - started, 1)
+            self.db.save_answer(Answer(entry.entry_id, chatbot.name, text, seconds))   # saved at once
+            print(f"ok    {label}")
+        except Exception as error:                          # nothing saved, so a re-run retries it
+            print(f"FAIL  {label}: {str(error)[:120]}")
+        time.sleep(self.pause)                              # a short pause before the next call
         
