@@ -1,15 +1,15 @@
 """The QuestionFile class: write the questions in a CSV file and import them into the database."""
-import csv                              # read and write CSV files
-import re                               # regular expressions, to find Arabic letters
-from collections import Counter         # counts how often each entry_id appears
-from dataclasses import fields          # lists the fields of the Entry class
+import csv             # read and write CSV files
+import re                        # regular expressions, to find Arabic letters
+from collections import Counter       # counts how often each entry_id appears
+from dataclasses import fields            # lists the fields of the Entry class
 from pathlib import Path
 
 from .database import Database
 from .models import Entry
 
 COLUMNS = [field.name for field in fields(Entry)]   # the CSV columns are the fields of Entry, in the same order
-ARABIC_LETTERS = re.compile(r"[؀-ۿ]")               # any character of the Arabic Unicode block
+ARABIC_LETTERS = re.compile(r"[؀-ۿ]")       # any character of the Arabic Unicode block
 
 
 class QuestionFile:
@@ -59,17 +59,17 @@ class QuestionFile:
                 reader = csv.DictReader(file)               # each row becomes a dictionary: column -> value
                 missing = [column for column in COLUMNS if column not in (reader.fieldnames or [])]
                 rows = list(reader)
-        except UnicodeDecodeError:                          # the file was not saved as UTF-8
+        except UnicodeDecodeError:                  # the file was not saved as UTF-8
             raise ValueError(f"{self.path.name}: save the file as 'CSV UTF-8' "
                              "(in Excel: Save As > CSV UTF-8)") from None
         if missing:
             raise ValueError(f"{self.path.name}: missing columns {missing} (the file must be comma separated)")
 
         entries, problems = [], []
-        for line, row in enumerate(rows, start=2):          # line 1 is the header, so data starts at line 2
+        for line, row in enumerate(rows, start=2):      # line 1 is the header, so data starts at line 2
             cells = {column: (row[column] or "").strip() for column in COLUMNS}   # remove spaces around each value
             if not any(cells.values()):
-                continue                                    # an empty line
+                continue                          # an empty line
             entry = Entry(**cells)
             entries.append(entry)
             problems += [f"line {line} ({entry.entry_id}): {p}" for p in self._row_problems(entry)]
