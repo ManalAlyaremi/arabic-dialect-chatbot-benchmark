@@ -107,3 +107,11 @@ class Benchmark:
                 if attempt == 2:                            # report only after the second failure
                     print(f"FAIL  {label}: {str(error)[:120]}")
         time.sleep(self.pause)
+
+    def _client(self, model):
+                """One client per model, created when first needed."""
+                if model.name not in self._clients:
+                    self._clients[model.name] = client_for(model)
+                return self._clients[model.name]
+    
+        

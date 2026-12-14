@@ -34,6 +34,10 @@ class Verdict:
     category: str       # the error type, or "none"
     rationale: str = ""    # the judge's short reason
 
+    @property
+    def scores(self):
+        """The five criterion scores, in the order of config.CRITERIA."""
+        return [getattr(self, criterion) for criterion in config.CRITERIA]
 
     @property
     def total(self):
