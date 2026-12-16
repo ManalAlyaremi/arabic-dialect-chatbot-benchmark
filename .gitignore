@@ -6,6 +6,5 @@ __pycache__/
 .ipynb_checkpoints/
 # the database: results come from running the app
 *.db
-# a person's filled-in ratings
 data/review_sheet*.csv
 # data/questions.csv is no longer ignored: from now on Git tracks the questions
