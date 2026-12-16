@@ -1,4 +1,3 @@
-"""The SQLite database. All SQL for saving and loading data is in the Database class."""
 import re          # regular expressions, to spot personal data
 import sqlite3             # SQLite comes with Python: no server is needed
 from pathlib import Path
@@ -31,7 +30,7 @@ PERSONAL_DATA = re.compile(r"[\w.+-]+@[\w-]+\.\w+|(?:\d[\s-]?){7,}")
 
 
 def find_problems(entries):
-    """Check a set of questions. Returns a list of every problem found (empty = all good)."""
+   
     problems, intents = [], {}                   # intents: intent_id -> its entries
     for entry in entries:
         allowed = {"domain": config.COMPANIES, "request_type": config.REQUEST_TYPES,
@@ -48,7 +47,7 @@ def find_problems(entries):
 
 
 def _intent_problems(intent_id, group):
-    """One intent needs exactly one entry per variety, all sharing domain, type and reference answer."""
+   
     problems = [] 
     varieties = [entry.variety for entry in group]
     missing = set(config.VARIETIES) - set(varieties)  # varieties this intent does not have
@@ -62,8 +61,7 @@ def _intent_problems(intent_id, group):
     return problems
 
 class Database:
-    """Opens the SQLite file (creating the tables if needed) and saves and loads everything."""
-
+   
     def __init__(self, path=None):
         self.path = Path(path or config.DB_PATH)             # data/bench.db unless another file is given
         self.path.parent.mkdir(exist_ok=True)          # make the folder if it is missing
@@ -73,25 +71,25 @@ class Database:
 
     # ------------------------------------------------------------ general
     def query(self, sql, params=()):
-        """Run any SELECT and get the result as a table (pandas DataFrame)."""
+       
         return pd.read_sql_query(sql, self.conn, params=params)   # each ? in sql is filled from params
 
     def table_counts(self):
-        """How many rows each table holds."""
+       
         tables = ["entries", "answers", "scores", "sample"]
         # the table names are fixed in the line above, so putting them in the SQL text is safe
         counts = {t: self.conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables}
         return pd.DataFrame({"rows": counts})
 
     def reset(self):
-        """Delete all answers, scores and the review sample. The questions stay."""
+        
         with self.conn:                                # one transaction: everything is deleted, or nothing
             for table in ("answers", "scores", "sample"):
                 self.conn.execute(f"DELETE FROM {table}")
 
     # ------------------------------------------------------------ questions
     def entries(self):
-        """All questions, checked. Raises ValueError if there are none or the set is incomplete."""
+        
         rows = self.query("SELECT * FROM entries ORDER BY entry_id").to_dict("records")   # one dictionary per row
         entries = [Entry(**row) for row in rows]       # ** passes the dictionary as named arguments
         if not entries:
@@ -102,11 +100,7 @@ class Database:
         return entries
 
     def add_entries(self, entries):
-        """Add or replace questions (Entry objects). Nothing is saved if the whole set would have a problem.
-
-        If a question's wording changes, its saved answers and scores are deleted so they are produced
-        again. If only the reference answer changes, its scores are deleted.
-        """
+        
         with self.conn:                        # an error inside undoes everything
             before = {entry.entry_id: entry for entry in self._read_entries()}   # the questions as they were
             # a new entry_id is added; a known entry_id is replaced
@@ -119,7 +113,7 @@ class Database:
                 self._delete_outdated_results(before.get(entry.entry_id), entry)   # None for a new question
 
     def _read_entries(self):
-        """All questions as stored, without checking them."""
+      
         rows = self.conn.execute("SELECT * FROM entries ORDER BY entry_id").fetchall()   # a list of tuples
         return [Entry(*row) for row in rows]      # * passes the tuple as arguments, in order
 
@@ -136,7 +130,7 @@ class Database:
             self.conn.execute(f"DELETE FROM {table} WHERE entry_id=?", (new.entry_id,))
 
     def distribution(self):
-        """Intents per domain and request type. The proposal wants 8 / 8 / 4 in every domain."""
+        
         counts = self.query("""SELECT domain, request_type, COUNT(DISTINCT intent_id) AS intents
                                FROM entries GROUP BY domain, request_type""")   # one row per domain and type
         table = counts.pivot(index="domain", columns="request_type", values="intents")   # turn the types into columns
@@ -154,13 +148,13 @@ class Database:
                               (answer.entry_id, answer.chatbot, answer.text, answer.seconds))
 
     def answers_for(self, entry_id):
-        """All saved answers to one question."""
+       
         rows = self.conn.execute("SELECT entry_id, chatbot, text, seconds FROM answers "
                                  "WHERE entry_id=? ORDER BY chatbot", (entry_id,)).fetchall()
         return [Answer(*row) for row in rows]                     # one Answer object per row
 
     def answers_with_questions(self):
-        """Every answer together with its question (used to build the review sheet)."""
+       
         # JOIN ... USING (entry_id) puts each answer next to its question
         return self.query("""SELECT a.entry_id, a.chatbot, a.text, e.variety, e.question, e.reference_answer
                              FROM answers a JOIN entries e USING (entry_id)
@@ -180,7 +174,7 @@ class Database:
                                verdict.category, verdict.rationale))
 
     def judge_scores_for(self, entry_id, chatbot):
-        """The five scores from every judge for one answer (one list per judge)."""
+       
         columns = ", ".join(config.CRITERIA)                # "intent, accuracy, completeness, task, language"
         rows = self.conn.execute(f"SELECT {columns} FROM scores WHERE entry_id=? AND chatbot=?",
                                  (entry_id, chatbot)).fetchall()
@@ -188,12 +182,12 @@ class Database:
 
     # ------------------------------------------------------------ human-check sample
     def replace_sample(self, items):
-        """Save the picked answers. items = list of (item_id, entry_id, chatbot)."""
+       
         with self.conn:
             self.conn.execute("DELETE FROM sample")                   # a new sample replaces the old one
             self.conn.executemany("INSERT INTO sample VALUES (?,?,?)", items)
 
     def sample(self):
-        """The picked answers as {item_id: (entry_id, chatbot)}."""
+       
         rows = self.conn.execute("SELECT item_id, entry_id, chatbot FROM sample").fetchall()
         return {item_id: (entry_id, chatbot) for item_id, entry_id, chatbot in rows}   # find an answer by its item id

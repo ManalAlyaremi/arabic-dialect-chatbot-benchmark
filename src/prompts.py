@@ -1,4 +1,3 @@
-"""The instructions given to the chatbots and to the judges."""
 from . import config
 from .models import Entry
 
@@ -51,7 +50,7 @@ Return ONLY a JSON object:
 
 
 class PromptBuilder:
-    """Builds the prompt for a chatbot and the prompt for a judge, using the company policy sheets."""
+   
 
     judge_system = JUDGE_SYSTEM        # the same for every judge call
 
@@ -64,12 +63,12 @@ class PromptBuilder:
         return company, policy
 
     def chatbot_system(self, entry: Entry):
-        """The instructions every chatbot gets for this question (company policy + rules)."""
+        
         company, policy = self._company_and_policy(entry)
         return CHATBOT_TEMPLATE.format(company=company, policy=policy)
 
     def judge_message(self, entry: Entry, answer_text):
-        """What a judge reads: policy, question, reference answer and the chatbot's reply (as data)."""
+        
         _, policy = self._company_and_policy(entry)          # _ : the company name is not needed here
         safe_text = answer_text.replace("</response>", "<\\/response>")   # a reply cannot close the tag
         return JUDGE_TEMPLATE.format(policy=policy, variety=entry.variety, question=entry.question,

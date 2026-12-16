@@ -1,6 +1,4 @@
-"""The Benchmark class: the two steps that call models (chatbots answer, judges score)."""
 import time                 # pauses between calls, and timing of answers
-
 from . import config
 from .database import Database
 from .llm import client_for
@@ -9,12 +7,7 @@ from .prompts import PromptBuilder
 
 
 def pick_sample(entries, sample):
-    """Keep `sample` intents (0 = keep everything). Every chosen intent keeps all its varieties.
-
-    Intents are taken in a fixed order that spreads them over domains and request types:
-    3 intents cover the 3 domains and the 3 request types, 9 cover every combination.
-    A bigger sample always contains the smaller one, so saved work is reused.
-    """
+   
     if not isinstance(sample, int) or sample < 0:
         raise ValueError("sample must be 0 (all) or a number of intents")
     if sample == 0:
@@ -31,11 +24,7 @@ def pick_sample(entries, sample):
     return [entry for entry in entries if entry.intent_id in chosen]   # all four varieties of each
 
 class Benchmark:
-    """Runs the benchmark. Every result is saved at once, so a failed run can simply be repeated:
-    work that is already saved is skipped.
-
-    sample = 0 runs all questions; sample = N runs N intents (each in all 4 varieties).
-    """
+   
 
     def __init__(self, db: Database, sample=0, chatbots=None, judges=None, pause=0.5):
         self.db = db
@@ -48,11 +37,11 @@ class Benchmark:
 
     # ------------------------------------------- what will run
     def entries(self):
-        """The questions of this run (all of them, or the sample)."""
+       
         return pick_sample(self.db.entries(), self.sample)
 
     def summary(self):
-        """Print the size of this run and how much of it is already saved."""
+        
         entries = self.entries()
         answers = [(e.entry_id, bot.name) for e in entries for bot in self.chatbots]        # every question x chatbot
         verdicts = [(*answer, judge.name) for answer in answers for judge in self.judges]   # every answer x judge
@@ -66,7 +55,7 @@ class Benchmark:
 
          # ------------------------------------------------------------ chatbots answer
     def collect(self):
-        """Every chatbot answers every question of this run."""
+        
         for entry in self.entries():
             system = self.prompts.chatbot_system(entry)     # the same instructions for every chatbot
             for chatbot in self.chatbots:
@@ -86,7 +75,7 @@ class Benchmark:
         time.sleep(self.pause)                              # a short pause before the next call
 # --------------------------------------- judges score
     def judge(self):
-        """Every judge scores every saved answer to the questions of this run."""
+       
         for entry in self.entries():
             for answer in self.db.answers_for(entry.entry_id):        # only answers that were collected
                 message = self.prompts.judge_message(entry, answer.text)
@@ -109,7 +98,7 @@ class Benchmark:
         time.sleep(self.pause)
 
     def _client(self, model):
-                """One client per model, created when first needed."""
+                
                 if model.name not in self._clients:
                     self._clients[model.name] = client_for(model)
                 return self._clients[model.name]

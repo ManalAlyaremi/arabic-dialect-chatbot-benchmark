@@ -1,4 +1,3 @@
-"""The QuestionFile class: write the questions in a CSV file and import them into the database."""
 import csv             # read and write CSV files
 import re                        # regular expressions, to find Arabic letters
 from collections import Counter       # counts how often each entry_id appears
@@ -13,10 +12,7 @@ ARABIC_LETTERS = re.compile(r"[؀-ۿ]")       # any character of the Arabic Unic
 
 
 class QuestionFile:
-    """data/questions.csv, one row per question. Export it, edit it (for example in Excel), import it.
-
-    Save it as "CSV UTF-8", otherwise the Arabic text is lost.
-    """
+   
 
     def __init__(self, db: Database, path=None):
         self.db = db
@@ -24,7 +20,7 @@ class QuestionFile:
 
     # ------------------------------------------------------------ export
     def export(self, overwrite=False):
-        """Write all questions to the file. An existing file is left alone unless overwrite=True."""
+       
         if self.path.exists() and not overwrite:   # protect a file you may have edited
             print(f"kept     {self.path.name} (it already exists; export(overwrite=True) replaces it)")
             return self.path
@@ -36,12 +32,7 @@ class QuestionFile:
 
  # ------------------------------------------------------------ import
     def import_file(self):
-        """Save the new and changed rows in the database. All or nothing: any problem saves nothing.
-
-        A row removed from the file stays in the database. Changing a question deletes its saved
-        answers and scores; changing a reference answer deletes its scores.
-        Returns {"added": new questions, "changed": changed questions, "unchanged": the rest}.
-        """
+        
         entries = self._read_entries()                      # every row of the file, checked
         # the questions already in the database, by entry_id
         saved = {row[0]: Entry(*row) for row in self.db.conn.execute(f"SELECT {', '.join(COLUMNS)} FROM entries")}
@@ -53,7 +44,7 @@ class QuestionFile:
                 "unchanged": len(entries) - len(new) - len(changed)}
 
     def _read_entries(self):
-        """The rows of the file as Entry objects. Raises ValueError listing every bad row."""
+       
         try:
             with open(self.path, newline="", encoding="utf-8-sig") as file:   # utf-8-sig accepts Excel's BOM
                 reader = csv.DictReader(file)               # each row becomes a dictionary: column -> value
@@ -82,7 +73,7 @@ class QuestionFile:
 
     @staticmethod                                           # needs no self: it only looks at one entry
     def _row_problems(entry):
-        """Checks on one row. Database.add_entries then checks the set as a whole."""
+       
         empty = [column for column in COLUMNS if not getattr(entry, column)]
         if empty:
             return [f"empty columns {empty}"]

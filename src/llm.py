@@ -1,4 +1,3 @@
-"""Talking to the models. One client class per provider; all share the same ask() method."""
 import json        # requests and replies are in JSON
 import os                       # the API keys are environment variables
 import random                # random part of the wait between retries
@@ -14,18 +13,14 @@ MAX_TOKENS = 2048                    # the longest reply we accept
 
 
 class LLMClient:
-    """Base class. Sends one message to a model and returns its reply text.
-
-    A subclass only says how its provider wants the request (_build_request) and where the
-    reply text is in the answer (_read_text).
-    """
+  
 
     def __init__(self, model: Model, attempts=5):
         self.model = model
         self.attempts = attempts   # how many times a request may be tried
 
     def ask(self, system, user):
-        """Send a system prompt and a user message; return the model's reply text."""
+      
         url, headers, body = self._build_request(self._api_key(), system, user)   # provider-specific
         text = self._read_text(self._post(url, headers, body))                    # send, then find the text
         if not text or not text.strip():
@@ -46,7 +41,7 @@ class LLMClient:
         raise NotImplementedError       # each provider's subclass writes this
 
     def _post(self, url, headers, body):
-        """POST JSON. On rate limits and server errors, wait (as long as the server says) and retry."""
+       
         headers = {"Content-Type": "application/json", "User-Agent": "arabic-cs-bench-simple", **headers}
         request = urllib.request.Request(url, json.dumps(body).encode("utf-8"), headers)   # with data = a POST
         for attempt in range(1, self.attempts + 1):        # attempt 1, 2, ... 5
@@ -69,14 +64,14 @@ class LLMClient:
 
     @staticmethod
     def _retry_after(error):
-        """Seconds the server asked us to wait (Retry-After header), or 0."""
+        
         try:
             return float(error.headers.get("Retry-After") or 0)
         except ValueError:               # the header holds a date, not a number
             return 0
 
 class GroqClient(LLMClient):
-    """Groq (OpenAI-style chat API)."""
+    
 
     def _build_request(self, key, system, user):
         url = "https://api.groq.com/openai/v1/chat/completions"
@@ -90,8 +85,7 @@ class GroqClient(LLMClient):
 
 
 class GeminiClient(LLMClient):
-    """Google Gemini."""
-
+    
     def _build_request(self, key, system, user):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model.model_id}:generateContent"
         headers = {"x-goog-api-key": key}                  # Google expects the key in this header
@@ -109,5 +103,5 @@ CLIENT_CLASSES = {"groq": GroqClient, "gemini": GeminiClient}   # provider -> it
 
 
 def client_for(model: Model):
-    """The right client for a model."""
+    
     return CLIENT_CLASSES[model.provider](model)   # look up the class, then create a client for this model

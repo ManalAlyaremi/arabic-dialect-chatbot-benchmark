@@ -1,7 +1,5 @@
-"""The Charts class: interactive Plotly charts of the results."""
 import pandas as pd
 import plotly.express as px     # short commands for common Plotly charts
-
 from . import config
 from .results import Results
 
@@ -22,16 +20,13 @@ CATEGORY_COLORS = {                         # fixed, so an error category always
 
 
 class Charts:
-    """Each method draws one chart. Call show_all() for all of them.
-
-    The charts are interactive: hover for values, click a legend item to hide or show it.
-    """
+  
 
     def __init__(self, results: Results):
         self.results = results
 
     def by_variety(self):
-        """Score by variety: one line per chatbot."""
+      
         if not self._has_scores():
             return
         scores = self.results.table()[config.VARIETIES]       # only the four score columns, not the gaps
@@ -43,7 +38,7 @@ class Charts:
         self._finish(fig)
 
     def gap_to_msa(self):
-        """Gap to MSA: below zero means the chatbot did worse than in MSA."""
+       
         if not self._has_scores():
             return
         table = self.results.table()
@@ -56,8 +51,7 @@ class Charts:
 
     def criteria(self):
 
-        """Which criteria are strong or weak? Mean score per criterion (0-4)."""
-        
+       
         if not self._has_scores():
             return
         means = self.results.scores().groupby("chatbot")[config.CRITERIA].mean().round(2)   # one row per chatbot
@@ -67,7 +61,7 @@ class Charts:
         self._finish(fig)
 
     def errors(self):
-        """What went wrong? Error categories the judges chose, per chatbot."""
+       
         if not self._has_scores():
             return
         scores = self.results.scores()

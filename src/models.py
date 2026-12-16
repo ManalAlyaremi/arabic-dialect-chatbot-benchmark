@@ -1,11 +1,10 @@
-""" Here the small data classes are passed between the other modules."""
 import json                   # judges reply with JSON text
 from . import config
 from dataclasses import dataclass   # this to dataclasses write the constructor, and make read only == for small data classes
 
 @dataclass(frozen=True)   # frozen: an Entry cannot be changed after it is made
 class Entry:
-    """One customer question: one variety of one intent."""
+    
     entry_id: str        # the unique id of this question
     intent_id: str   # what the customer wants; the 4 varieties of one intent share it
     domain: str           # "banking", "telecom" or "government"
@@ -17,7 +16,7 @@ class Entry:
 
 @dataclass(frozen=True)
 class Answer:
-    """What one chatbot replied to one question."""
+    
     entry_id: str        # the question that was asked
     chatbot: str           # the label of the chatbot that answered
     text: str          # its reply
@@ -25,7 +24,7 @@ class Answer:
 
 @dataclass(frozen=True)
 class Verdict:
-    """One judge's scores for one answer."""
+    
     intent: int      # did the chatbot understand what the customer wants? (0-4)
     accuracy: int         # are the facts correct and taken from the policy? (0-4)
     completeness: int              # does it cover the key points of the reference answer? (0-4)
@@ -36,7 +35,7 @@ class Verdict:
 
     @property
     def scores(self):
-        """The five criterion scores, in the order of config.CRITERIA."""
+      
         return [getattr(self, criterion) for criterion in config.CRITERIA]
 
     @property
@@ -45,11 +44,7 @@ class Verdict:
 
     @classmethod                  # called on the class: Verdict.parse(text) returns a new Verdict
     def parse(cls, text):
-        """Read the JSON verdict out of a judge's reply. Raises ValueError if anything is wrong.
-
-        An error category goes with a low score only: without a low score it becomes "none",
-        and a low score without a category is rejected.
-        """
+       
         data = json.loads(text[text.index("{"): text.rindex("}") + 1])   # keep only the JSON, from the first { to the last }
         for criterion in config.CRITERIA:
             value = data.get(criterion)                             # None if the judge left it out

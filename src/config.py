@@ -1,11 +1,10 @@
-"""this to Settings: folders, models and the scoring rules. Also, to change the models, edit CHATBOTS and JUDGES."""
 import os # this to reads environment variables (the API keys)
 from dataclasses import dataclass  # this to dataclasses write the constructor, and make read only == for small data classes
 from pathlib import Path  # this to file paths that work on Windows     ******
 
 @dataclass(frozen=True)  # this to frozen=True: a Model cannot be changed after it is created
 class Model:
-    """Here is one language model we can call."""
+    
     name: str  # this to the label that we use in tables and charts
     provider: str  # this to "groq" or "gemini"
     model_id: str  # this to the id that the provider's API expects
@@ -49,7 +48,7 @@ LOW_SCORE = 2        # a score this low (or lower) needs an error category; othe
 MAX_TOTAL = 4 * len(CRITERIA)   # best total: 5 criteria x 4 points = 20
 
 def load_env():
-    """Read KEY=value lines from simple/.env (or the parent folder's .env) into the environment."""
+   
     for path in (ROOT / ".env", ROOT.parent / ".env"):     # the project folder first, then the folder above
         if path.is_file():
             # utf-8-sig drops the invisible mark (BOM) that some Windows editors put at the start of a file
