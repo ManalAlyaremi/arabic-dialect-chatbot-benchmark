@@ -1,8 +1,25 @@
 import csv
 import random
+import re
 from hashlib import sha256
+import pandas as pd
 from . import config
 from .database import Database
+
+
+def plain_text(text):
+    """Remove markdown, because its style can show which chatbot wrote the answer."""
+    lines = []
+    for line in text.splitlines():
+        if re.fullmatch(r"\s*\|?[\s:|-]*-{3,}[\s:|-]*", line):          # the |---|---| row of a table, or a --- line
+            continue
+        line = re.sub(r"^\s*(#{1,6}|>)\s+", "", line)                   # headings and quotes
+        line = re.sub(r"^\s*[*+-]\s+", "- ", line)                      # every bullet looks the same
+        line = re.sub(r"^\s*(\d+)\.\s+", r"\1. ", line)                # every numbered step too
+        if line.strip().startswith("|"):                                # a table row becomes: cell - cell - cell
+            line = " - ".join(cell.strip() for cell in line.strip().strip("|").split("|"))
+        lines.append(re.sub(r"\*+|`+", "", line).rstrip())              # bold, italic and code marks
+    return "\n".join(lines).strip()
 
 
 class HumanReview:
@@ -25,7 +42,7 @@ class HumanReview:
                             + config.CRITERIA)
             for row in picked:
                 writer.writerow([self._item_id(row), row.variety, row.question, row.reference_answer,
-                                 row.text] + [""] * len(config.CRITERIA))
+                                 plain_text(row.text)] + [""] * len(config.CRITERIA))
         return self.sheet_path, len(picked)
 
     def _pick_sample(self):
@@ -35,6 +52,7 @@ class HumanReview:
         rng, picked = random.Random(self.seed), []
         for _, rows in sorted(groups.items()):
             picked += rng.sample(rows, max(1, round(self.fraction * len(rows))))
+        rng.shuffle(picked)                                 # mixed order, so the rows do not show the chatbot
         return picked
 
     def _item_id(self, row):
@@ -57,6 +75,30 @@ class HumanReview:
         if not human:
             return None
         return {"ratings": len(human), "kappa": round(self.weighted_kappa(human, judges), 3)}
+
+    def compare_by_judge(self):
+        """Weighted kappa for each judge and each variety, or None if nothing can be compared yet."""
+        sample = self.db.sample()
+        ratings = {}                                        # (judge, variety) -> (human scores, judge scores)
+        with open(self.sheet_path, newline="", encoding="utf-8-sig") as file:
+            for row in csv.DictReader(file):
+                if not all((row.get(c) or "").strip() for c in config.CRITERIA):
+                    continue                                # the reviewer has not scored this row yet
+                verdicts = self.db.query("SELECT * FROM scores WHERE entry_id=? AND chatbot=?",
+                                         sample[row["item_id"]])
+                for verdict in verdicts.to_dict("records"):
+                    for variety in ("All", row["variety"]):
+                        human, judge = ratings.setdefault((verdict["judge"], variety), ([], []))
+                        human += [int(row[c]) for c in config.CRITERIA]
+                        judge += [int(verdict[c]) for c in config.CRITERIA]
+        if not ratings:
+            return None
+        order = ["All"] + config.VARIETIES
+        rows = [{"judge": judge, "variety": variety, "ratings": len(human),
+                 "kappa": round(self.weighted_kappa(human, scores), 3)}
+                for (judge, variety), (human, scores)
+                in sorted(ratings.items(), key=lambda item: (item[0][0], order.index(item[0][1])))]
+        return pd.DataFrame(rows).set_index(["judge", "variety"])
 
     @staticmethod
     def weighted_kappa(a, b, levels=5):
