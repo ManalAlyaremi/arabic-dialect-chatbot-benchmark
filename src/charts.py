@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.express as px     # short commands for common Plotly charts
 from . import config
+from .metrics import Metrics
 from .results import Results
 
 HEIGHT = 450                    # chart height in pixels
@@ -69,6 +70,18 @@ class Charts:
         fig = px.bar(counts, title="Error categories chosen by the judges",     # bars are stacked
                      labels={"value": "number of verdicts"}, color_discrete_map=CATEGORY_COLORS)
         self._finish(fig)
+
+    def latency(self):
+        """Box plot of response times: one box per chatbot and variety."""
+        times = Metrics(self.results.db).answers().dropna(subset=["seconds"])
+        if times.empty:
+            print("No answers yet: run bench.collect() first.")
+            return
+        fig = px.box(times, x="chatbot", y="seconds", color="variety", title="Response time per chatbot",
+                     category_orders={"variety": config.VARIETIES}, labels={"seconds": "seconds per answer"},
+                     color_discrete_sequence=COLORS)
+        self._finish(fig)
+
 
     def show_all(self):
         self.by_variety()
