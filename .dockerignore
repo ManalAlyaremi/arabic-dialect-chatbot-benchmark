@@ -1,0 +1,15 @@
+# Never copy keys, results or local tool files into the image
+.env
+*.db
+data/review_sheet*.csv
+data/report/
+.git/
+.github/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+tests/
+design/
+docs/
