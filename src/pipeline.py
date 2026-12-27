@@ -92,9 +92,12 @@ class Benchmark:
                 self.db.save_score(entry.entry_id, answer.chatbot, judge.name, verdict)
                 print(f"ok    {label}")
                 break                                       # saved: no second try needed
-            except Exception as error:
-                if attempt == 2:                            # report only after the second failure
-                    print(f"FAIL  {label}: {str(error)[:120]}")
+            except ValueError as error:                     # an invalid verdict: ask the judge once more
+                    if attempt == 2:                            # report only after the second failure
+                            print(f"FAIL  {label}: {str(error)[:120]}")
+            except Exception as error:                      # the call failed: the client has already retried it
+                        print(f"FAIL  {label}: {str(error)[:120]}")
+                        break  
         time.sleep(self.pause)
 
     def _client(self, model):
