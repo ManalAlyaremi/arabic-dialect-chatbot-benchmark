@@ -2,6 +2,18 @@ import json                   # judges reply with JSON text
 from . import config
 from dataclasses import dataclass   # this to dataclasses write the constructor, and make read only == for small data classes
 
+def first_json_object(text):
+    start = text.find("{")
+    while start != -1:
+        try:
+            return json.JSONDecoder().raw_decode(text, start)[0]   # reads one object and stops at its end
+        except json.JSONDecodeError:
+            start = text.find("{", start + 1)               # not valid JSON from here: try the next {
+    raise ValueError("the reply contains no complete JSON object")
+
+
+
+
 @dataclass(frozen=True)   # frozen: an Entry cannot be changed after it is made
 class Entry:
     
@@ -45,7 +57,7 @@ class Verdict:
     @classmethod                  # called on the class: Verdict.parse(text) returns a new Verdict
     def parse(cls, text):
        
-        data = json.loads(text[text.index("{"): text.rindex("}") + 1])   # keep only the JSON, from the first { to the last }
+        data = first_json_object(text)                      # ValueError if there is none
         for criterion in config.CRITERIA:
             value = data.get(criterion)                             # None if the judge left it out
             if type(value) is not int or not 0 <= value <= 4:             # a whole number 0-4: not 3.5, not "3"

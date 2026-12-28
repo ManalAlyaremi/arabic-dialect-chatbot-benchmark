@@ -8,3 +8,5 @@ __pycache__/
 *.db
 data/review_sheet*.csv
 # data/questions.csv is no longer ignored: from now on Git tracks the questions
+venv/
+.coverage
