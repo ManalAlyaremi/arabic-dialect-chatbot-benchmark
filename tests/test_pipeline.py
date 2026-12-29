@@ -43,3 +43,15 @@ def test_invalid_verdict_is_asked_once_more(db_with_intent):
     bench.judge()
     assert judge.judge_calls == 2
     assert db_with_intent.table_counts().loc["scores", "rows"] == 1
+
+
+@pytest.mark.parametrize("reply, calls", [(RuntimeError("HTTP 429: rate limit"), 1), ("not json", 2)])
+def test_judge_retries_only_invalid_verdicts(db_with_intent, capsys, reply, calls):
+    bench = Benchmark(db_with_intent, chatbots=config.CHATBOTS[:1], judges=config.JUDGES[:1], pause=0)
+    judge = fake_clients(bench, judge_replies=[reply])[config.JUDGES[0].name]
+    bench.collect()
+    bench.entries = lambda: make_intent()[:1]                  # judge only the first answer
+    bench.judge()
+    assert judge.judge_calls == calls
+    assert capsys.readouterr().out.count("FAIL") == 1
+    assert db_with_intent.table_counts().loc["scores", "rows"] == 0

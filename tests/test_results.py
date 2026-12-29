@@ -1,3 +1,4 @@
+import plotly.graph_objects as go
 import pytest
 from src import config
 from src.charts import Charts
@@ -39,3 +40,11 @@ def test_judge_bias_table_has_one_row_per_judge(scored):
 def test_charts_wait_for_scores(db_with_intent, capsys):
     Charts(Results(db_with_intent)).show_all()
     assert "No scores yet" in capsys.readouterr().out
+
+
+def test_latency_chart_is_drawn(db_with_intent, monkeypatch):
+    shown = []
+    monkeypatch.setattr(go.Figure, "show", lambda fig, *args, **kwargs: shown.append(fig))
+    db_with_intent.save_answer(Answer("BI3-MSA", "bot-a", "جواب", 1.5))
+    Charts(Results(db_with_intent)).latency()
+    assert len(shown) == 1
