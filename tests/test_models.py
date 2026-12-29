@@ -24,3 +24,15 @@ def test_score_must_be_a_whole_number_from_0_to_4(bad):
 def test_low_score_needs_an_error_category():
     with pytest.raises(ValueError, match="needs an error_category"):
         Verdict.parse(verdict_json(2, 4, 4, 4, 4, category="none"))
+
+
+@pytest.mark.parametrize("reply", [verdict_json() + "}",                       # a stray brace after it
+                                   "```json\n" + verdict_json() + "\n```",     # inside a code block
+                                   "Use {scores}: " + verdict_json()])         # braces in the text before it
+def test_verdict_is_found_inside_other_text(reply):
+    assert Verdict.parse(reply).total == 20
+
+
+def test_reply_without_json_gives_a_clear_error():
+    with pytest.raises(ValueError, match="no complete JSON object"):
+        Verdict.parse("I cannot grade this.")
