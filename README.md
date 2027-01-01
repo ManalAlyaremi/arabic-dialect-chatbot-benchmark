@@ -9,6 +9,17 @@ This project asks the same question in all four varieties and measures how much 
 ## Research question
 How well do existing AI chatbots understand and answer customer-service requests in MSA, Egyptian Arabic (Cairene), Yemeni Arabic (Sana'ani), and Arabizi?
 
+## Key results
+Final run, December 2026: all **720 answers** collected and all **1,440 verdicts** saved.
+
+**Mean score (% of 20), averaged over both judges**
+
+| Chatbot | MSA | Egyptian | Yemeni | Arabizi | Arabizi gap to MSA |
+|---|---|---|---|---|---|
+| gemini-3.5-flash-lite | 97.9 | 98.7 | 97.9 | 96.4 | −1.5 |
+| gpt-oss-120b | 95.3 | 94.5 | 94.9 | 91.2 | −4.2 |
+| qwen3.8-27b | 96.0 | 95.1 | 96.0 | 84.8 | **−11.2** |
+
 ## How it works
 
 1. **Questions.** 60 customer-service intents, each written in the 4 varieties: **240 questions**.
@@ -61,23 +72,40 @@ A score of 2 or lower must come with an error category: `dialect_misunderstandin
 ## Project structure
 
 ```
-arabic_dialect_chatbot_benchmark/
+arabic-dialect-chatbot-benchmark/
+├── benchmark.ipynb          the notebook that runs every step and shows the results
 ├── src/                     the Python code
 │   ├── config.py            settings: models, varieties, companies, rubric, .env loading
 │   ├── models.py            data classes: Entry, Answer, Verdict (with judge-reply checks)
 │   ├── database.py          SQLite database and question-set checks
 │   ├── question_file.py     CSV export and import of the questions
+│   ├── prompts.py           the instructions for the chatbots and the judges
+│   ├── llm.py               Groq and Gemini clients, with retries
+│   ├── pipeline.py          sampling, collecting answers and judging them
+│   ├── metrics.py           response time, throughput and completion
+│   ├── results.py           score tables, gaps to MSA and judge comparison
+│   ├── charts.py            Plotly charts
+│   ├── review.py            blinded review sheet and weighted kappa
 │   └── __init__.py          the names the notebook uses
+├── tests/                   automated tests (pytest)
 ├── data/
 │   ├── policies/            the three fictional policy sheets
-│   ├── question.xlsx        the questions workbook (one row per intent)
-│   └── questions.csv        the questions as the app imports them (one row per question)
+│   └── questions.csv        the questions (one row per question)
 ├── design/                  architecture and workflow diagrams (draw.io)
 ├── docs/                    documentation
-├── requirements.txt
+├── requirements.txt         libraries, with fixed versions
+├── requirements-dev.txt     the same, plus the testing tools
+├── Dockerfile               optional container
+├── .dockerignore
 ├── .env.example             template for the API keys
 └── .gitignore
 ```
 
-`data/bench.db` (the results database) and `.env` (the keys) are created on the computer and are never committed.
+data/bench.db (the results database), data/review_sheet.csv (the human scores) and .env (the keys) are created on the computer and are never committed.
+
+
+## About the author
+I am Manal Al Yaremi, a Master of Science in Information Technology student at University of the People. I designed the system, wrote the code and tests, built the question set, ran the benchmark, and analyzed the results.
+
+Skills used: Python, SQLite, pandas, Plotly, pytest, Docker, Git, LLM APIs, prompt design, and statistical evaluation.
 
